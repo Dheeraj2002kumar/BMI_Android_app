@@ -34,8 +34,26 @@
         android:hint="@string/hint_height_inch"
         android:id="@+id/edtHeightInch"
         android:inputType="number"
-
         />
+
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/btnCalculate"
+        android:text="@string/btn_calculate_bmi"
+        android:layout_margin="11dp"
+        />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@id/txtResult"
+        android:text="@string/result"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:layout_margin="11dp"
+        />
+
 
 
 </LinearLayout>

@@ -1,6 +1,10 @@
 package com.example.bmiapp;
 
 import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -19,6 +23,38 @@ public class MainActivity extends AppCompatActivity {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
+        });
+
+        EditText edtWeight, edtHeightFit, edtHeightInch;
+        Button btnCalculate;
+        TextView txtResult;
+
+        edtWeight = findViewById(R.id.edtWeight);
+        edtHeightFit = findViewById(R.id.edtHeightFit);
+        edtHeightInch = findViewById(R.id.edtHeightInch);
+        btnCalculate = findViewById(R.id.btnCalculate);
+        txtResult = findViewById(R.id.txtResult);
+
+        btnCalculate.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                int wt = Integer.parseInt(edtWeight.getText().toString());
+                int ft = Integer.parseInt(edtHeightFit.getText().toString());
+                int inch = Integer.parseInt(edtHeightInch.getHint().toString());
+
+                int totalInch = (ft * 12) + inch;
+                double totalCm = totalInch * 2.54;
+                double totalM = totalCm / 100;
+                double bmi = wt / (totalM * totalM);
+
+                if (bmi < 18.5) {
+                    txtResult.setText("BMI: " + bmi + "\n" + "Underweight");
+                } else if (bmi > 18.5 && bmi < 24.9){
+                    txtResult.setText("BMI: " + bmi + "\n" + "Normal");
+                } else{
+                    txtResult.setText("Overweight");
+                }
+            }
         });
     }
 }
